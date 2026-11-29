@@ -46,7 +46,7 @@ main{min-width:0}.top{height:74px;background:#fff;border-bottom:1px solid #e4ebe
 const roles={manager:'مدیر مطب',doctor:'پزشک',secretary:'منشی',accountant:'حسابدار',patient:'بیمار'};
 const labels={dashboard:'داشبورد',appointments:'نوبت‌ها',patients:'بیماران',doctors:'پزشکان',finance:'امور مالی',staff:'کارکنان',reports:'گزارش‌ها',settings:'تنظیمات'};
 const seed={patients:[{id:1,name:'مریم احمدی',phone:'۰۷۹۱ ۲۳۴ ۵۶۷',code:'P-1001',visit:'۱۴۰۵/۰۹/۰۸'},{id:2,name:'احمد رحیمی',phone:'۰۷۸۲ ۳۴۵ ۶۷۸',code:'P-1002',visit:'۱۴۰۵/۰۹/۰۸'},{id:3,name:'سارا محمدی',phone:'۰۷۷۳ ۴۵۶ ۷۸۹',code:'P-1003',visit:'۱۴۰۵/۰۹/۰۹'}],appointments:[{id:1,patient:'مریم احمدی',doctor:'دکتر نوری',time:'۰۹:۰۰',date:'امروز',status:'تأیید شده'},{id:2,patient:'احمد رحیمی',doctor:'دکتر نوری',time:'۱۰:۳۰',date:'امروز',status:'در انتظار'},{id:3,patient:'سارا محمدی',doctor:'دکتر سادات',time:'۱۲:۰۰',date:'امروز',status:'تأیید شده'}],expenses:[{title:'هزینه تجهیزات',amount:2400},{title:'مصارف مطب',amount:850}]};
-let db;try{db=JSON.parse(localStorage.getItem('darman-negar-preview:data'))||seed}catch{db=seed}
+let db;try{db=JSON.parse(localStorage.getItem('darman-negar-preview:data'))||JSON.parse(JSON.stringify(seed))}catch{db=JSON.parse(JSON.stringify(seed))}
 let role='manager',page='dashboard';
 const $=s=>document.querySelector(s);
 function save(){localStorage.setItem('darman-negar-preview:data',JSON.stringify(db))}
